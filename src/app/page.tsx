@@ -1,103 +1,160 @@
+// app/page.tsx
+"use client";
 import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+type Cuisine = {
+  name: string;
+  slug: string;
+  image: string;
+  blurb: string;
+};
+
+const cuisines: Cuisine[] = [
+  {
+    name: "Italian",
+    slug: "italian",
+    image: "/cuisines/italian.jpg",
+    blurb: "Pasta, risotto, and slow-simmered sauces.",
+  },
+  {
+    name: "Chinese",
+    slug: "chinese",
+    image: "/cuisines/chinese.jpg",
+    blurb: "Wok hei, dim sum, and regional classics.",
+  },
+  {
+    name: "Mexican",
+    slug: "mexican",
+    image: "/cuisines/mexican.jpg",
+    blurb: "Tacos, moles, and bright salsas.",
+  },
+  {
+    name: "Indian",
+    slug: "indian",
+    image: "/cuisines/indian.jpg",
+    blurb: "Masalas, biryanis, and rich curries.",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="min-h-dvh bg-sky-50">
+      {/* Hero */}
+      <section className="border-b border-sky-100">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 md:py-20 lg:grid-cols-2">
+          {/* Left: heading + paragraph */}
+          <div className="space-y-6">
+            <span className="inline-flex items-center rounded-full bg-sky-100 px-3 py-1 text-xs font-medium text-sky-800 ring-1 ring-inset ring-sky-200">
+              Fresh & Home-Cooked
+            </span>
+            <h1 className="text-4xl font-bold leading-tight text-sky-950 md:text-5xl">
+              Cook delicious meals with clear, step-by-step recipes
+            </h1>
+            <p className="max-w-prose text-sky-800/90">
+              Explore weeknight-friendly dishes, master foundational skills, and
+              discover flavors from around the world—without complicated
+              ingredients.
+            </p>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link
+                href="/recipes"
+                className="rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white shadow-sm ring-1 ring-sky-600/10 transition hover:bg-sky-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+              >
+                Browse Recipes
+              </Link>
+              <Link
+                href="/guides"
+                className="rounded-xl bg-white px-5 py-3 text-sm font-semibold text-sky-900 shadow-sm ring-1 ring-sky-200 transition hover:bg-sky-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              >
+                Cooking Guides
+              </Link>
+            </div>
+          </div>
+
+          {/* Right: image */}
+          <div className="relative h-72 w-full overflow-hidden rounded-3xl shadow-lg ring-1 ring-sky-100 md:h-[28rem]">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+              src="/hero-cooking.png"
+              alt="Fresh ingredients and a skillet on a kitchen counter"
+              fill
+              priority
+              className="object-cover"
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+            {/* subtle gradient edge */}
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-sky-50/30 via-transparent to-transparent" />
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+      {/* Cuisine cards */}
+      <section aria-labelledby="cuisine-heading" className="bg-white">
+        <div className="mx-auto max-w-7xl px-6 py-14 md:py-16">
+          <div className="mb-8 flex items-end justify-between gap-4">
+            <div>
+              <h2
+                id="cuisine-heading"
+                className="text-2xl font-semibold text-sky-950 md:text-3xl"
+              >
+                Explore by cuisine
+              </h2>
+              <p className="mt-1 text-sky-700">
+                Four starting points—pick a style and start cooking.
+              </p>
+            </div>
+            <Link
+              href="/cuisines"
+              className="text-sm font-semibold text-sky-700 hover:text-sky-900"
+            >
+              View all →
+            </Link>
+          </div>
+
+          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {cuisines.map((c) => (
+              <li key={c.slug}>
+                <Link
+                  href={`/cuisines/${c.slug}`}
+                  className="group block overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-sky-100 transition hover:shadow-md hover:ring-sky-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                >
+                  <div className="relative h-40 w-full">
+                    <Image
+                      src={c.image}
+                      alt={`${c.name} cuisine`}
+                      fill
+                      className="object-cover transition duration-300 group-hover:scale-[1.02]"
+                    />
+                  </div>
+                  <div className="space-y-1 p-4">
+                    <h3 className="text-lg font-semibold text-sky-950">
+                      {c.name}
+                    </h3>
+                    <p className="text-sm text-sky-700">{c.blurb}</p>
+                    <span className="inline-flex items-center text-sm font-medium text-sky-700">
+                      Explore recipes
+                      <svg
+                        viewBox="0 0 20 20"
+                        aria-hidden="true"
+                        className="ml-1 h-4 w-4 transition group-hover:translate-x-0.5"
+                      >
+                        <path
+                          d="M7 5l5 5-5 5"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </main>
   );
 }
